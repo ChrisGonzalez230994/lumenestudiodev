@@ -28,7 +28,10 @@ const TEAM: { n: number; name: string; photo: string; links: Link[] }[] = [
     n: 2,
     name: "Ayelén González",
     photo: ayelenPhoto,
-    links: [{ kind: "linkedin", href: "https://www.linkedin.com/in/ayelengonz%C3%A1lez/" }],
+    links: [
+      { kind: "linkedin", href: "https://www.linkedin.com/in/ayelengonz%C3%A1lez/" },
+      { kind: "portfolio", href: "https://ayelengonzalez.com.ar/" },
+    ],
   },
 ];
 

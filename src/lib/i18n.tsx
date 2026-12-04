@@ -98,6 +98,8 @@ const es: Dict = {
   "works.candela.desc": "Landing para una abogada penalista, con áreas de práctica, guardia de urgencias 24 hs, proceso de trabajo, preguntas frecuentes, versión en inglés y formulario de consulta directo a WhatsApp.",
   "works.leandro.tag": "Portfolio profesional",
   "works.leandro.desc": "Portfolio personal para conseguir trabajo en atención al público, comercio o depósito, con presentación, experiencia, habilidades, disponibilidad y contacto directo por WhatsApp.",
+  "works.ayelen.tag": "Portfolio audiovisual",
+  "works.ayelen.desc": "Portfolio para una diseñadora de imagen y sonido, con estética de sala de cine: reel de escenas, filmografía, recorrido, herramientas, CV descargable y dominio propio.",
 
 
   // FAQ
@@ -285,6 +287,8 @@ const en: Dict = {
   "works.candela.desc": "Landing page for a criminal defense lawyer, with practice areas, 24/7 emergency line, work process, FAQ, an English version and a consultation form that goes straight to WhatsApp.",
   "works.leandro.tag": "Professional portfolio",
   "works.leandro.desc": "Personal portfolio to land a job in customer service, retail or warehouse work, with an intro, experience, skills, availability and direct WhatsApp contact.",
+  "works.ayelen.tag": "Audiovisual portfolio",
+  "works.ayelen.desc": "Portfolio for an image and sound designer with a cinema-room look: scene reel, filmography, career path, tools, downloadable CV and her own domain.",
 
 
   "faq.label": "Frequently asked questions",

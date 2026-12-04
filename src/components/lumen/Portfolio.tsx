@@ -11,6 +11,7 @@ import caseIcb from "@/assets/case-icb.jpg";
 import caseGaspar from "@/assets/case-gaspar.jpg";
 import caseCandela from "@/assets/case-candela.jpg";
 import caseLeandro from "@/assets/case-leandro.jpg";
+import caseAyelen from "@/assets/case-ayelen.jpg";
 
 type Case = { key: string; img: string; name: string; href: string };
 
@@ -23,10 +24,10 @@ const FEATURED: Case[] = [
     href: "https://candelachandia.com.ar/",
   },
   {
-    key: "gaspar",
-    img: caseGaspar,
-    name: "DimeloGasp",
-    href: "https://gasparporfoliodigital.vercel.app/",
+    key: "ayelen",
+    img: caseAyelen,
+    name: "Ayelén González",
+    href: "https://ayelengonzalez.com.ar/",
   },
   {
     key: "litz",
@@ -38,6 +39,12 @@ const FEATURED: Case[] = [
 
 // Shown after clicking "Ver más".
 const MORE: Case[] = [
+  {
+    key: "gaspar",
+    img: caseGaspar,
+    name: "DimeloGasp",
+    href: "https://gasparporfoliodigital.vercel.app/",
+  },
   {
     key: "leandro",
     img: caseLeandro,
