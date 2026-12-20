@@ -192,7 +192,7 @@ const es: Dict = {
   "process.hint": "Seguí bajando →",
   "team.linkedin": "LinkedIn",
   "team.portfolio": "Portfolio",
-  "works.v2.visit": "Ver",
+  "works.v2.visit": "Ver caso",
 
   // Floating
   "float.wa": "Chatear por WhatsApp",
@@ -377,7 +377,7 @@ const en: Dict = {
   "process.hint": "Keep scrolling →",
   "team.linkedin": "LinkedIn",
   "team.portfolio": "Portfolio",
-  "works.v2.visit": "View",
+  "works.v2.visit": "View case",
 
   "float.wa": "Chat on WhatsApp",
 };

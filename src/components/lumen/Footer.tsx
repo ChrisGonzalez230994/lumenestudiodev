@@ -3,15 +3,15 @@ import logoLumenAsset from "@/assets/logo-lumen.png";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 
-export function Footer() {
+export function Footer({ base = "" }: { base?: string }) {
   const { t } = useI18n();
   const links = [
-    { href: "#servicios", label: t("nav.services") },
-    { href: "#proceso", label: t("nav.process") },
-    { href: "#portfolio", label: t("nav.works") },
-    { href: "#nosotros", label: t("nav.about") },
-    { href: "#faq", label: t("nav.faq") },
-    { href: "#contacto", label: t("nav.contact") },
+    { href: base + "#servicios", label: t("nav.services") },
+    { href: base + "#proceso", label: t("nav.process") },
+    { href: base + "#portfolio", label: t("nav.works") },
+    { href: base + "#nosotros", label: t("nav.about") },
+    { href: base + "#faq", label: t("nav.faq") },
+    { href: base + "#contacto", label: t("nav.contact") },
   ];
 
   return (
@@ -23,7 +23,7 @@ export function Footer() {
             {t("footer.tagline")}
           </p>
           <a
-            href="#contacto"
+            href={base + "#contacto"}
             className="magnetic mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white"
           >
             {t("nav.cta")}
@@ -78,7 +78,7 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} {t("footer.copyright")}
         </span>
-        <a href="#top" className="hover:text-black">
+        <a href={base ? "/" : "#top"} className="hover:text-black">
           ↑ Top
         </a>
       </div>

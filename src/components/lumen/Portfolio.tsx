@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { TiltCard } from "./TiltCard";
 import { useI18n } from "@/lib/i18n";
@@ -107,9 +107,7 @@ export function Portfolio() {
             >
               <TiltCard
                 as="a"
-                href={c.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`/trabajos/${c.key}`}
                 className="group block h-full overflow-hidden rounded-3xl border border-black/[0.07] bg-white hover:border-black/15 hover:shadow-[0_24px_60px_-28px_rgba(192,24,110,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C0186E]"
                 innerClassName="flex flex-col"
               >
@@ -149,9 +147,7 @@ export function Portfolio() {
             {MORE.map((c, i) => (
               <Reveal key={c.key} delay={i * 0.05}>
                 <a
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`/trabajos/${c.key}`}
                   className="group flex items-center gap-5 border-b border-black/10 py-6 transition-all duration-300 hover:pl-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C0186E]"
                 >
                   <span className="hidden h-14 w-20 shrink-0 overflow-hidden rounded-lg border border-black/5 sm:block">
@@ -173,8 +169,11 @@ export function Portfolio() {
                   <span className="hidden max-w-xs flex-1 text-sm text-[#5E5E6E] md:block">
                     {t(`works.${c.key}.tag`)}
                   </span>
+                  <span className="hidden shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-[#C0186E] opacity-60 transition-opacity group-hover:opacity-100 sm:inline">
+                    {t("works.v2.visit")}
+                  </span>
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-black/10 text-[#1A1A1A] transition-all duration-300 group-hover:border-[#C0186E] group-hover:bg-[#C0186E] group-hover:text-white">
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </a>
               </Reveal>

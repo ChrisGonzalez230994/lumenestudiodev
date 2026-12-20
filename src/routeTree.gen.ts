@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as InvitacionRouteImport } from './routes/invitacion'
+import { Route as TrabajosSlugRouteImport } from './routes/trabajos.$slug'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const InvitacionRoute = InvitacionRouteImport.update({
   path: '/invitacion',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrabajosSlugRoute = TrabajosSlugRouteImport.update({
+  id: '/trabajos/$slug',
+  path: '/trabajos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicContactRoute = ApiPublicContactRouteImport.update({
   id: '/api/public/contact',
   path: '/api/public/contact',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/invitacion': typeof InvitacionRoute
+  '/trabajos/$slug': typeof TrabajosSlugRoute
   '/api/public/contact': typeof ApiPublicContactRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/invitacion': typeof InvitacionRoute
+  '/trabajos/$slug': typeof TrabajosSlugRoute
   '/api/public/contact': typeof ApiPublicContactRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,29 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/invitacion': typeof InvitacionRoute
+  '/trabajos/$slug': typeof TrabajosSlugRoute
   '/api/public/contact': typeof ApiPublicContactRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/invitacion' | '/api/public/contact'
+  fullPaths:
+    '/' | '/admin' | '/invitacion' | '/trabajos/$slug' | '/api/public/contact'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/invitacion' | '/api/public/contact'
-  id: '__root__' | '/' | '/admin' | '/invitacion' | '/api/public/contact'
+  to: '/' | '/admin' | '/invitacion' | '/trabajos/$slug' | '/api/public/contact'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/invitacion'
+    | '/trabajos/$slug'
+    | '/api/public/contact'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   InvitacionRoute: typeof InvitacionRoute
+  TrabajosSlugRoute: typeof TrabajosSlugRoute
   ApiPublicContactRoute: typeof ApiPublicContactRoute
 }
 
@@ -92,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InvitacionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trabajos/$slug': {
+      id: '/trabajos/$slug'
+      path: '/trabajos/$slug'
+      fullPath: '/trabajos/$slug'
+      preLoaderRoute: typeof TrabajosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/contact': {
       id: '/api/public/contact'
       path: '/api/public/contact'
@@ -106,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   InvitacionRoute: InvitacionRoute,
+  TrabajosSlugRoute: TrabajosSlugRoute,
   ApiPublicContactRoute: ApiPublicContactRoute,
 }
 export const routeTree = rootRouteImport

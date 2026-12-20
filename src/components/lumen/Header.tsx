@@ -4,17 +4,17 @@ import logoLumenAsset from "@/assets/logo-lumen.png";
 import { useI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-export function Header() {
+export function Header({ base = "" }: { base?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { t } = useI18n();
 
   const links = [
-    { href: "#servicios", label: t("nav.services") },
-    { href: "#proceso", label: t("nav.process") },
-    { href: "#portfolio", label: t("nav.works") },
-    { href: "#nosotros", label: t("nav.about") },
-    { href: "#faq", label: t("nav.faq") },
+    { href: base + "#servicios", label: t("nav.services") },
+    { href: base + "#proceso", label: t("nav.process") },
+    { href: base + "#portfolio", label: t("nav.works") },
+    { href: base + "#nosotros", label: t("nav.about") },
+    { href: base + "#faq", label: t("nav.faq") },
   ];
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="inline-flex items-center" aria-label="Lumen — inicio">
+        <a href={base ? "/" : "#top"} className="inline-flex items-center" aria-label="Lumen — inicio">
           <img src={logoLumenAsset} alt="Lumen" className="h-7 w-auto" />
         </a>
 
@@ -59,7 +59,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
           <a
-            href="#contacto"
+            href={base + "#contacto"}
             className="magnetic hidden items-center gap-2 rounded-full bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black lg:inline-flex"
           >
             {t("nav.cta")}
@@ -94,7 +94,7 @@ export function Header() {
             </div>
           </div>
           <nav aria-label="Móvil" className="flex flex-1 flex-col gap-2 px-6 pt-8">
-            {[...links, { href: "#contacto", label: t("nav.contact") }].map((l, i) => (
+            {[...links, { href: base + "#contacto", label: t("nav.contact") }].map((l, i) => (
               <a
                 key={l.href}
                 href={l.href}
@@ -106,7 +106,7 @@ export function Header() {
               </a>
             ))}
             <a
-              href="#contacto"
+              href={base + "#contacto"}
               onClick={() => setOpen(false)}
               className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#1A1A1A] px-6 py-3.5 text-base font-semibold text-white"
             >
