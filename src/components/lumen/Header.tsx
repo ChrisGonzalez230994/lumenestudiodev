@@ -3,6 +3,7 @@ import { Menu, X, ArrowRight } from "lucide-react";
 import logoLumenAsset from "@/assets/logo-lumen.png";
 import { useI18n } from "@/lib/i18n";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Header({ base = "" }: { base?: string }) {
   const [scrolled, setScrolled] = useState(false);
@@ -56,8 +57,9 @@ export function Header({ base = "" }: { base?: string }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher />
+          <ThemeToggle />
           <a
             href={base + "#contacto"}
             className="magnetic hidden items-center gap-2 rounded-full bg-[#1A1A1A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black lg:inline-flex"

@@ -375,3 +375,173 @@ html.has-custom-cursor select { cursor: pointer; }
   .case-rise { animation: none; }
   .case-shot, .case-shot .case-shot-img { transition: none; opacity: 1; transform: none; clip-path: none; }
 }
+
+/* ==========================================================================
+   Backgrounds with movement + per-section tints + dark mode (.lumen-dark)
+   ========================================================================== */
+
+/* ---- Drifting clouds / smoke (fixed, behind every section) ---- */
+.v2-clouds {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.v2-cloud,
+.v2-smoke {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.v2-cloud {
+  width: 62vmax;
+  height: 62vmax;
+  background: radial-gradient(circle at 50% 50%, var(--c) 0%, transparent 62%);
+  opacity: var(--o, 0.28);
+}
+.v2-cloud-1 { --c: #6B21C8; top: -22vmax; left: -14vmax; animation: v2-drift-a 34s ease-in-out infinite alternate; }
+.v2-cloud-2 { --c: #C0186E; top: 18vh; right: -24vmax; animation: v2-drift-b 40s ease-in-out infinite alternate; }
+.v2-cloud-3 { --c: #F97316; bottom: -26vmax; left: 12vw; --o: 0.22; animation: v2-drift-c 46s ease-in-out infinite alternate; }
+.v2-cloud-4 { --c: #F5A623; top: 40vh; left: -28vmax; --o: 0.16; animation: v2-drift-b 52s ease-in-out infinite alternate-reverse; }
+.v2-cloud-5 { --c: #8B5CF6; bottom: -20vmax; right: -10vmax; --o: 0.2; animation: v2-drift-a 38s ease-in-out infinite alternate-reverse; }
+/* long, thin wisps that read as smoke */
+.v2-smoke {
+  width: 90vmax;
+  height: 26vmax;
+  background: radial-gradient(50% 50% at 50% 50%, var(--c) 0%, transparent 70%);
+  opacity: var(--o, 0.16);
+}
+.v2-smoke-1 { --c: #C0186E; top: 30vh; left: -20vw; transform: rotate(-12deg); animation: v2-wisp 30s ease-in-out infinite alternate; }
+.v2-smoke-2 { --c: #6B21C8; top: 62vh; right: -30vw; transform: rotate(8deg); --o: 0.14; animation: v2-wisp 36s ease-in-out infinite alternate-reverse; }
+
+@keyframes v2-drift-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(14vw, 10vh, 0) scale(1.15); }
+  100% { transform: translate3d(4vw, 22vh, 0) scale(0.95); }
+}
+@keyframes v2-drift-b {
+  0% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-16vw, 8vh, 0) scale(0.9); }
+  100% { transform: translate3d(-6vw, -12vh, 0) scale(1.12); }
+}
+@keyframes v2-drift-c {
+  0% { transform: translate3d(0, 0, 0) scale(0.95); }
+  50% { transform: translate3d(18vw, -14vh, 0) scale(1.1); }
+  100% { transform: translate3d(-8vw, -6vh, 0) scale(1); }
+}
+@keyframes v2-wisp {
+  0% { transform: translate3d(0, 0, 0) rotate(-12deg) scaleX(1); }
+  50% { transform: translate3d(22vw, -6vh, 0) rotate(-4deg) scaleX(1.2); }
+  100% { transform: translate3d(36vw, 4vh, 0) rotate(-14deg) scaleX(0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-cloud, .v2-smoke { animation-duration: 120s; }
+}
+
+/* ---- Light mode: each section gets its own soft tint (translucent so clouds show) ---- */
+.lumen-v2 > section#top       { background: linear-gradient(180deg, rgba(243,236,255,0.55), rgba(255,255,255,0.35)); }
+.lumen-v2 > section#incluido  { background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,240,230,0.6)); }
+.lumen-v2 > section#servicios { background: linear-gradient(180deg, rgba(255,240,230,0.6), rgba(255,246,238,0.45)); }
+.lumen-v2 > section#proceso   { background: linear-gradient(180deg, rgba(240,232,255,0.65), rgba(246,240,255,0.55)); }
+.lumen-v2 > section#portfolio { background: linear-gradient(180deg, rgba(250,250,250,0.5), rgba(252,238,246,0.6)); }
+.lumen-v2 > section#nosotros  { background: linear-gradient(180deg, rgba(252,238,246,0.6), rgba(255,244,236,0.55)); }
+.lumen-v2 > section#faq       { background: linear-gradient(180deg, rgba(255,244,236,0.55), rgba(244,238,255,0.55)); }
+.lumen-v2 > section#contacto  { background: linear-gradient(180deg, rgba(244,238,255,0.45), rgba(252,238,246,0.55)); }
+.lumen-v2 > footer            { background: linear-gradient(180deg, rgba(252,238,246,0.45), rgba(250,250,250,0.7)); }
+
+/* ---- Dark mode ---- */
+html.lumen-dark.lumen-v2-root,
+html.lumen-dark { background: #0B0A12; color-scheme: dark; }
+html.lumen-dark.lumen-v2-root ::-webkit-scrollbar-track { background: #0B0A12; }
+html.lumen-dark .lumen-v2 {
+  --v2-bg: #0B0A12;
+  --v2-ink: #F1F0F6;
+  --v2-muted: #A9A7BA;
+  --v2-line: rgba(255, 255, 255, 0.1);
+  color-scheme: dark;
+}
+html.lumen-dark .lumen-v2 ::selection { color: #fff; background: rgba(192, 24, 110, 0.45); }
+html.lumen-dark .v2-cloud { opacity: calc(var(--o, 0.28) * 1.5); }
+html.lumen-dark .v2-smoke { opacity: calc(var(--o, 0.16) * 1.8); }
+html.lumen-dark .bg-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+html.lumen-dark .v2-preloader { background: #0B0A12; }
+html.lumen-dark .v2-preloader-base { filter: grayscale(1) invert(1); }
+
+/* section tints, dark */
+html.lumen-dark .lumen-v2 > section#top       { background: linear-gradient(180deg, rgba(40,16,72,0.55), rgba(11,10,18,0.25)); }
+html.lumen-dark .lumen-v2 > section#incluido  { background: linear-gradient(180deg, rgba(11,10,18,0.25), rgba(44,14,30,0.5)); }
+html.lumen-dark .lumen-v2 > section#servicios { background: linear-gradient(180deg, rgba(44,14,30,0.5), rgba(40,20,10,0.45)); }
+html.lumen-dark .lumen-v2 > section#proceso   { background: linear-gradient(180deg, rgba(30,14,60,0.6), rgba(22,12,44,0.55)); }
+html.lumen-dark .lumen-v2 > section#portfolio { background: linear-gradient(180deg, rgba(11,10,18,0.35), rgba(46,12,34,0.5)); }
+html.lumen-dark .lumen-v2 > section#nosotros  { background: linear-gradient(180deg, rgba(46,12,34,0.5), rgba(40,22,10,0.45)); }
+html.lumen-dark .lumen-v2 > section#faq       { background: linear-gradient(180deg, rgba(40,22,10,0.45), rgba(28,14,56,0.5)); }
+html.lumen-dark .lumen-v2 > section#contacto  { background: linear-gradient(180deg, rgba(28,14,56,0.45), rgba(46,12,34,0.45)); }
+html.lumen-dark .lumen-v2 > footer            { background: linear-gradient(180deg, rgba(46,12,34,0.4), rgba(11,10,18,0.8)); }
+
+/* text */
+html.lumen-dark .lumen-v2 .text-\[\#1A1A1A\],
+html.lumen-dark .lumen-v2 .text-black { color: #F1F0F6; }
+html.lumen-dark .lumen-v2 .text-\[\#5E5E6E\] { color: #A9A7BA; }
+html.lumen-dark .lumen-v2 .text-gray-400 { color: #7F7D92; }
+html.lumen-dark .lumen-v2 .text-gray-500,
+html.lumen-dark .lumen-v2 .text-gray-600 { color: #B4B2C4; }
+html.lumen-dark .lumen-v2 .hover\:text-black:hover { color: #fff; }
+html.lumen-dark .lumen-v2 .text-\[\#6B21C8\] { color: #B98CFF; }
+html.lumen-dark .lumen-v2 .text-\[\#C0186E\] { color: #FF6FB5; }
+html.lumen-dark .lumen-v2 .text-\[\#4B1590\] { color: #D9C2FF; }
+html.lumen-dark .lumen-v2 .text-black\/\[0\.08\] { color: rgba(255, 255, 255, 0.08); }
+
+/* surfaces */
+html.lumen-dark .lumen-v2 .bg-white { background-color: #15141F; }
+html.lumen-dark .lumen-v2 .bg-white\/95,
+html.lumen-dark .lumen-v2 .bg-white\/90 { background-color: rgba(21, 20, 31, 0.92); }
+html.lumen-dark .lumen-v2 .bg-white\/85,
+html.lumen-dark .lumen-v2 .bg-white\/70,
+html.lumen-dark .lumen-v2 .bg-white\/60 { background-color: rgba(21, 20, 31, 0.75); }
+html.lumen-dark .lumen-v2 .bg-\[\#FAFAFA\] { background-color: #0F0E18; }
+html.lumen-dark .lumen-v2 .bg-\[\#FAFAFA\]\/90 { background-color: rgba(11, 10, 18, 0.85); }
+html.lumen-dark .lumen-v2 .bg-\[\#F4F4F6\] { background-color: #1C1B28; }
+html.lumen-dark .lumen-v2 .bg-black\/\[0\.06\] { background-color: rgba(255, 255, 255, 0.08); }
+html.lumen-dark .lumen-v2 .bg-black\/15 { background-color: rgba(255, 255, 255, 0.18); }
+html.lumen-dark .lumen-v2 .bg-\[\#6B21C8\]\/\[0\.06\] { background-color: rgba(185, 140, 255, 0.1); }
+html.lumen-dark .lumen-v2 .bg-\[\#14141C\] { background-color: #08070D; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06); }
+
+/* black pills become light pills */
+html.lumen-dark .lumen-v2 .bg-\[\#1A1A1A\],
+html.lumen-dark .lumen-v2 .bg-black { background-color: #F1F0F6; color: #0B0A12; }
+html.lumen-dark .lumen-v2 .bg-\[\#1A1A1A\].text-white,
+html.lumen-dark .lumen-v2 .bg-black.text-white { color: #0B0A12; }
+html.lumen-dark .lumen-v2 .hover\:bg-black:hover { background-color: #fff; }
+
+/* borders */
+html.lumen-dark .lumen-v2 .border-black\/5,
+html.lumen-dark .lumen-v2 .border-black\/\[0\.06\],
+html.lumen-dark .lumen-v2 .border-black\/\[0\.07\] { border-color: rgba(255, 255, 255, 0.07); }
+html.lumen-dark .lumen-v2 .border-black\/10,
+html.lumen-dark .lumen-v2 .border-\[\#E6E6EC\],
+html.lumen-dark .lumen-v2 .divide-black\/10 > * + * { border-color: rgba(255, 255, 255, 0.11); }
+html.lumen-dark .lumen-v2 .border-black\/15 { border-color: rgba(255, 255, 255, 0.16); }
+html.lumen-dark .lumen-v2 .border-black\/40,
+html.lumen-dark .lumen-v2 .hover\:border-black\/40:hover,
+html.lumen-dark .lumen-v2 .hover\:border-black\/30:hover,
+html.lumen-dark .lumen-v2 .hover\:border-black\/15:hover { border-color: rgba(255, 255, 255, 0.35); }
+html.lumen-dark .lumen-v2 .decoration-black\/20 { text-decoration-color: rgba(255, 255, 255, 0.25); }
+
+/* footer word + stroke text */
+html.lumen-dark .v2-letter { -webkit-text-stroke-color: rgba(255, 255, 255, 0.12); }
+html.lumen-dark .v2-letter.is-on { color: #F1F0F6; -webkit-text-stroke-color: #F1F0F6; }
+@media (hover: hover) {
+  html.lumen-dark .v2-letter:hover { color: #F1F0F6; -webkit-text-stroke-color: #F1F0F6; }
+}
+html.lumen-dark .v2-stroke-text { -webkit-text-stroke-color: #fff; }
+
+/* case pages */
+html.lumen-dark .case-body { background: linear-gradient(180deg, rgba(30,14,60,0.6) 0%, rgba(46,12,34,0.5) 45%, rgba(40,22,10,0.45) 100%); }
+html.lumen-dark .case-next { background: rgba(40, 22, 10, 0.45); }
+html.lumen-dark .case-foot { background: transparent; }
+.case-body { background-color: transparent; }

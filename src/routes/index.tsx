@@ -6,6 +6,7 @@ import { About } from "@/components/lumen/About";
 import { Included } from "@/components/lumen/Included";
 import { Process } from "@/components/lumen/Process";
 import { Effects } from "@/components/lumen/Effects";
+import { Clouds } from "@/components/lumen/Clouds";
 import { Preloader } from "@/components/lumen/Preloader";
 
 import { Portfolio } from "@/components/lumen/Portfolio";
@@ -65,6 +66,7 @@ function Index() {
       <main className="lumen-v2 relative isolate min-h-screen overflow-x-clip">
         <Preloader />
         <Effects />
+        <Clouds />
         <Header />
         <Hero />
         <Included />

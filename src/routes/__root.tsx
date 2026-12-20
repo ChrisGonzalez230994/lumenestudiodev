@@ -109,8 +109,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('lumen-theme')==='dark')document.documentElement.classList.add('lumen-dark')}catch(e){}",
+          }}
+        />
         <HeadContent />
       </head>
       <body>

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react
 import { Header } from "@/components/lumen/Header";
 import { Footer } from "@/components/lumen/Footer";
 import { Effects } from "@/components/lumen/Effects";
+import { Clouds } from "@/components/lumen/Clouds";
 import { FloatingWhatsApp } from "@/components/lumen/FloatingWhatsApp";
 import { LanguageProvider } from "@/lib/i18n";
 import { CASES, caseImg, getCase, type CaseStudy } from "@/lib/cases-data";
@@ -206,6 +207,7 @@ function CasePage() {
     <LanguageProvider>
       <main className="lumen-v2 relative isolate min-h-screen overflow-x-clip">
         <Effects />
+        <Clouds />
         <Header base="/" />
 
         {/* Title stays put while the collage slides over it */}
@@ -233,7 +235,7 @@ function CasePage() {
         </section>
 
         {/* Images scroll by, info stays fixed */}
-        <section className="relative z-10 overflow-x-clip bg-[linear-gradient(180deg,#F5EEFF_0%,#FCEFF6_45%,#FFF4EA_100%)] py-20 sm:py-28">
+        <section className="case-body relative z-10 overflow-x-clip bg-[linear-gradient(180deg,#F5EEFF_0%,#FCEFF6_45%,#FFF4EA_100%)] py-20 sm:py-28">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
             <aside className="lg:order-2">
               <div className="relative overflow-hidden rounded-3xl border border-black/[0.06] bg-white/85 p-6 shadow-[0_30px_80px_-50px_rgba(107,33,200,0.55)] backdrop-blur-sm sm:p-7 lg:sticky lg:top-24">
@@ -337,7 +339,7 @@ function CasePage() {
         </section>
 
         {/* Next case */}
-        <section className="relative z-10 bg-[#FFF4EA] pb-16 sm:pb-24">
+        <section className="case-next relative z-10 bg-[#FFF4EA] pb-16 sm:pb-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <Link
               to="/trabajos/$slug"
@@ -372,7 +374,7 @@ function CasePage() {
           </div>
         </section>
 
-        <div className="relative z-10 bg-[#FAFAFA]">
+        <div className="case-foot relative z-10 bg-[#FAFAFA]">
           <Footer base="/" />
         </div>
         <FloatingWhatsApp />
