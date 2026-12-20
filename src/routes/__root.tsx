@@ -5,6 +5,7 @@ import {
   createRootRouteWithContext,
   useRouter,
   HeadContent,
+  ScriptOnce,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
@@ -111,12 +112,9 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(localStorage.getItem('lumen-theme')==='dark')document.documentElement.classList.add('lumen-dark')}catch(e){}",
-          }}
-        />
+        <ScriptOnce>
+          {"try{if(localStorage.getItem('lumen-theme')==='dark')document.documentElement.classList.add('lumen-dark')}catch(e){}"}
+        </ScriptOnce>
         <HeadContent />
       </head>
       <body>

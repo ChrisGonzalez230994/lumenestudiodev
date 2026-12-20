@@ -380,7 +380,18 @@ html.has-custom-cursor select { cursor: pointer; }
    Backgrounds with movement + per-section tints + dark mode (.lumen-dark)
    ========================================================================== */
 
-/* ---- Drifting clouds / smoke (fixed, behind every section) ---- */
+/* ---- WebGL fog (Clouds.tsx); CSS clouds below are the fallback ---- */
+.v2-fog {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+/* ---- Drifting clouds / smoke (fallback when WebGL is not available) ---- */
 .v2-clouds {
   position: fixed;
   inset: 0;
@@ -440,15 +451,15 @@ html.has-custom-cursor select { cursor: pointer; }
 }
 
 /* ---- Light mode: each section gets its own soft tint (translucent so clouds show) ---- */
-.lumen-v2 > section#top       { background: linear-gradient(180deg, rgba(243,236,255,0.55), rgba(255,255,255,0.35)); }
-.lumen-v2 > section#incluido  { background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,240,230,0.6)); }
-.lumen-v2 > section#servicios { background: linear-gradient(180deg, rgba(255,240,230,0.6), rgba(255,246,238,0.45)); }
-.lumen-v2 > section#proceso   { background: linear-gradient(180deg, rgba(240,232,255,0.65), rgba(246,240,255,0.55)); }
-.lumen-v2 > section#portfolio { background: linear-gradient(180deg, rgba(250,250,250,0.5), rgba(252,238,246,0.6)); }
-.lumen-v2 > section#nosotros  { background: linear-gradient(180deg, rgba(252,238,246,0.6), rgba(255,244,236,0.55)); }
-.lumen-v2 > section#faq       { background: linear-gradient(180deg, rgba(255,244,236,0.55), rgba(244,238,255,0.55)); }
-.lumen-v2 > section#contacto  { background: linear-gradient(180deg, rgba(244,238,255,0.45), rgba(252,238,246,0.55)); }
-.lumen-v2 > footer            { background: linear-gradient(180deg, rgba(252,238,246,0.45), rgba(250,250,250,0.7)); }
+.lumen-v2 > section#top       { background: linear-gradient(180deg, rgba(243,236,255,0.25), rgba(255,255,255,0.16)); }
+.lumen-v2 > section#incluido  { background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,240,230,0.27)); }
+.lumen-v2 > section#servicios { background: linear-gradient(180deg, rgba(255,240,230,0.27), rgba(255,246,238,0.2)); }
+.lumen-v2 > section#proceso   { background: linear-gradient(180deg, rgba(240,232,255,0.29), rgba(246,240,255,0.25)); }
+.lumen-v2 > section#portfolio { background: linear-gradient(180deg, rgba(250,250,250,0.23), rgba(252,238,246,0.27)); }
+.lumen-v2 > section#nosotros  { background: linear-gradient(180deg, rgba(252,238,246,0.27), rgba(255,244,236,0.25)); }
+.lumen-v2 > section#faq       { background: linear-gradient(180deg, rgba(255,244,236,0.25), rgba(244,238,255,0.25)); }
+.lumen-v2 > section#contacto  { background: linear-gradient(180deg, rgba(244,238,255,0.2), rgba(252,238,246,0.25)); }
+.lumen-v2 > footer            { background: linear-gradient(180deg, rgba(252,238,246,0.2), rgba(250,250,250,0.32)); }
 
 /* ---- Dark mode ---- */
 html.lumen-dark.lumen-v2-root,
@@ -473,15 +484,15 @@ html.lumen-dark .v2-preloader { background: #0B0A12; }
 html.lumen-dark .v2-preloader-base { filter: grayscale(1) invert(1); }
 
 /* section tints, dark */
-html.lumen-dark .lumen-v2 > section#top       { background: linear-gradient(180deg, rgba(40,16,72,0.55), rgba(11,10,18,0.25)); }
-html.lumen-dark .lumen-v2 > section#incluido  { background: linear-gradient(180deg, rgba(11,10,18,0.25), rgba(44,14,30,0.5)); }
-html.lumen-dark .lumen-v2 > section#servicios { background: linear-gradient(180deg, rgba(44,14,30,0.5), rgba(40,20,10,0.45)); }
-html.lumen-dark .lumen-v2 > section#proceso   { background: linear-gradient(180deg, rgba(30,14,60,0.6), rgba(22,12,44,0.55)); }
-html.lumen-dark .lumen-v2 > section#portfolio { background: linear-gradient(180deg, rgba(11,10,18,0.35), rgba(46,12,34,0.5)); }
-html.lumen-dark .lumen-v2 > section#nosotros  { background: linear-gradient(180deg, rgba(46,12,34,0.5), rgba(40,22,10,0.45)); }
-html.lumen-dark .lumen-v2 > section#faq       { background: linear-gradient(180deg, rgba(40,22,10,0.45), rgba(28,14,56,0.5)); }
-html.lumen-dark .lumen-v2 > section#contacto  { background: linear-gradient(180deg, rgba(28,14,56,0.45), rgba(46,12,34,0.45)); }
-html.lumen-dark .lumen-v2 > footer            { background: linear-gradient(180deg, rgba(46,12,34,0.4), rgba(11,10,18,0.8)); }
+html.lumen-dark .lumen-v2 > section#top       { background: linear-gradient(180deg, rgba(40,16,72,0.25), rgba(11,10,18,0.11)); }
+html.lumen-dark .lumen-v2 > section#incluido  { background: linear-gradient(180deg, rgba(11,10,18,0.11), rgba(44,14,30,0.23)); }
+html.lumen-dark .lumen-v2 > section#servicios { background: linear-gradient(180deg, rgba(44,14,30,0.23), rgba(40,20,10,0.2)); }
+html.lumen-dark .lumen-v2 > section#proceso   { background: linear-gradient(180deg, rgba(30,14,60,0.27), rgba(22,12,44,0.25)); }
+html.lumen-dark .lumen-v2 > section#portfolio { background: linear-gradient(180deg, rgba(11,10,18,0.16), rgba(46,12,34,0.23)); }
+html.lumen-dark .lumen-v2 > section#nosotros  { background: linear-gradient(180deg, rgba(46,12,34,0.23), rgba(40,22,10,0.2)); }
+html.lumen-dark .lumen-v2 > section#faq       { background: linear-gradient(180deg, rgba(40,22,10,0.2), rgba(28,14,56,0.23)); }
+html.lumen-dark .lumen-v2 > section#contacto  { background: linear-gradient(180deg, rgba(28,14,56,0.2), rgba(46,12,34,0.2)); }
+html.lumen-dark .lumen-v2 > footer            { background: linear-gradient(180deg, rgba(46,12,34,0.18), rgba(11,10,18,0.36)); }
 
 /* text */
 html.lumen-dark .lumen-v2 .text-\[\#1A1A1A\],
